@@ -37,6 +37,12 @@
     "viewOnGooglePlay": "Google Play에서 보기",
     "comingSoon": "심사 중 — 곧 출시"
   },
+  "ugokiPrint": {
+    "eyebrow": "새로운 웹 서비스",
+    "title": "Ugoki 홈 운동 시트",
+    "lead": "운동하고 싶은 부위와 할 수 있는 정도만 고르면 약 1분 만에 그림이 들어간 운동 시트가 완성되고, PDF로 인쇄할 수 있습니다. 7개 언어로 인쇄할 수 있으며 무료입니다.",
+    "cta": "사이트 열기"
+  },
   "hokuIslands": {
     "eyebrow": "웹 서비스",
     "title": "Hoku Islands",

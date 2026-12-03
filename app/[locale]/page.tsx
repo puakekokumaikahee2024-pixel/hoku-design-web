@@ -55,6 +55,7 @@ export default async function Home({ params }: Props) {
       <main className="flex-1">
         <Hero />
         <StatsBar analytics={analytics} />
+        <UgokiPrintSpotlight />
         <HokuIslandsSpotlight />
         <AppsSection />
         <About />
@@ -175,6 +176,64 @@ function StatsBar({ analytics }: { analytics: InsightStats | null }) {
         ))}
       </dl>
       {analytics && <CountryStrip countries={analytics.countries} />}
+    </section>
+  );
+}
+
+const UGOKI_BASE = "https://ugoki-print.vercel.app";
+/** HOKU Design の言語 → うごきプリントの言語版（ない言語は英語版へ） */
+const UGOKI_PATH: Record<string, string> = { ja: "/", en: "/en-US", es: "/en-US", de: "/en-US", "zh-TW": "/zh-TW", ko: "/ko-KR" };
+
+function UgokiPrintSpotlight() {
+  const t = useTranslations("ugokiPrint");
+  const locale = useLocale();
+  const href = UGOKI_BASE + (UGOKI_PATH[locale] ?? "/en-US");
+  const banner = `/ugoki/banner-${UGOKI_PATH[locale] ? locale : "en"}.webp`;
+  return (
+    <section className="px-4 pt-16 sm:px-6 sm:pt-20">
+      <div className="mx-auto max-w-6xl">
+        <div className="relative isolate overflow-hidden rounded-[2rem] bg-linear-135 from-sky-50 via-white to-orange-50/60 ring-1 ring-ocean/15 dark:from-night-900 dark:via-night-900 dark:to-night-800 dark:ring-night-700">
+          <div className="grid items-center gap-0 md:grid-cols-[1.25fr_1fr]">
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block overflow-hidden rounded-t-[2rem] md:rounded-l-[2rem] md:rounded-tr-none"
+            >
+              <Image
+                src={banner}
+                alt={`${t("title")} — ${t("eyebrow")}`}
+                width={1200}
+                height={628}
+                className="h-auto w-full transition duration-300 group-hover:scale-[1.03]"
+                sizes="(max-width: 768px) 100vw, 55vw"
+              />
+            </a>
+            <div className="px-8 py-10 sm:px-10">
+              <p className="font-display text-xs font-semibold tracking-[0.25em] text-sunset uppercase">
+                {t("eyebrow")}
+              </p>
+              <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+                {t("title")}
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+                {t("lead")}
+              </p>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex items-center gap-2 rounded-full bg-ocean px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-ocean/30 transition hover:bg-[#166aa5] hover:shadow-xl"
+              >
+                {t("cta")}
+                <svg className="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

@@ -37,6 +37,12 @@
     "viewOnGooglePlay": "Google Play で見る",
     "comingSoon": "審査中 — 近日公開"
   },
+  "ugokiPrint": {
+    "eyebrow": "New Web Service",
+    "title": "うごきプリント",
+    "lead": "きたえたいところと、どこまでできるかを選ぶだけ。イラスト付きの体操シートが1分ほどででき、PDFで印刷できます。7つの言葉で印刷でき、無料で使えます。",
+    "cta": "サイトを開く"
+  },
   "hokuIslands": {
     "eyebrow": "Web Service",
     "title": "Hoku Islands",
