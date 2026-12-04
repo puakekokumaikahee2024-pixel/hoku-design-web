@@ -56,6 +56,7 @@ export default async function Home({ params }: Props) {
         <Hero />
         <StatsBar analytics={analytics} />
         <UgokiPrintSpotlight />
+        <AtamaPrintSpotlight />
         <HokuIslandsSpotlight />
         <AppsSection />
         <About />
@@ -180,19 +181,26 @@ function StatsBar({ analytics }: { analytics: InsightStats | null }) {
   );
 }
 
-const UGOKI_BASE = "https://ugoki-print.vercel.app";
-/** HOKU Design の言語 → うごきプリントの言語版（ない言語は英語版へ） */
-const UGOKI_PATH: Record<string, string> = { ja: "/", en: "/en-US", es: "/en-US", de: "/en-US", "zh-TW": "/zh-TW", ko: "/ko-KR" };
+/** 姉妹サイト（うごきプリント・あたまプリント）の言語版。HOKU Design の言語 → 移る先（ない言語は英語版へ） */
+const PRINT_PATH: Record<string, string> = { ja: "/", en: "/en-US", es: "/en-US", de: "/en-US", "zh-TW": "/zh-TW", ko: "/ko-KR" };
 
 function UgokiPrintSpotlight() {
-  const t = useTranslations("ugokiPrint");
+  return <PrintSiteSpotlight ns="ugokiPrint" base="https://ugoki-print.vercel.app" dir="ugoki" first />;
+}
+
+function AtamaPrintSpotlight() {
+  return <PrintSiteSpotlight ns="atamaPrint" base="https://atama-print.vercel.app" dir="atama" green />;
+}
+
+function PrintSiteSpotlight({ ns, base, dir, first, green }: { ns: "ugokiPrint" | "atamaPrint"; base: string; dir: string; first?: boolean; green?: boolean }) {
+  const t = useTranslations(ns);
   const locale = useLocale();
-  const href = UGOKI_BASE + (UGOKI_PATH[locale] ?? "/en-US");
-  const banner = `/ugoki/banner-${UGOKI_PATH[locale] ? locale : "en"}.webp`;
+  const href = base + (PRINT_PATH[locale] ?? "/en-US");
+  const banner = `/${dir}/banner-${PRINT_PATH[locale] ? locale : "en"}.webp`;
   return (
-    <section className="px-4 pt-16 sm:px-6 sm:pt-20">
+    <section className={`px-4 sm:px-6 ${first ? "pt-16 sm:pt-20" : "pt-8 sm:pt-10"}`}>
       <div className="mx-auto max-w-6xl">
-        <div className="relative isolate overflow-hidden rounded-[2rem] bg-linear-135 from-sky-50 via-white to-orange-50/60 ring-1 ring-ocean/15 dark:from-night-900 dark:via-night-900 dark:to-night-800 dark:ring-night-700">
+        <div className={`relative isolate overflow-hidden rounded-[2rem] bg-linear-135 from-sky-50 via-white ${green ? "to-emerald-50/70 ring-emerald-500/20" : "to-orange-50/60 ring-ocean/15"} ring-1 dark:from-night-900 dark:via-night-900 dark:to-night-800 dark:ring-night-700`}>
           <div className="grid items-center gap-0 md:grid-cols-[1.25fr_1fr]">
             <a
               href={href}
@@ -210,7 +218,7 @@ function UgokiPrintSpotlight() {
               />
             </a>
             <div className="px-8 py-10 sm:px-10">
-              <p className="font-display text-xs font-semibold tracking-[0.25em] text-sunset uppercase">
+              <p className={`font-display text-xs font-semibold tracking-[0.25em] uppercase ${green ? "text-emerald-600 dark:text-emerald-400" : "text-sunset"}`}>
                 {t("eyebrow")}
               </p>
               <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
@@ -223,7 +231,7 @@ function UgokiPrintSpotlight() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-flex items-center gap-2 rounded-full bg-ocean px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-ocean/30 transition hover:bg-[#166aa5] hover:shadow-xl"
+                className={`mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:shadow-xl ${green ? "bg-emerald-600 shadow-emerald-600/30 hover:bg-emerald-700" : "bg-ocean shadow-ocean/30 hover:bg-[#166aa5]"}`}
               >
                 {t("cta")}
                 <svg className="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
