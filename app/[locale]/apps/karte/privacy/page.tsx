@@ -26,7 +26,7 @@ export default async function KartePrivacyPage({ params }: Props) {
             </p>
           ))}
           {section.items && (
-            <ul className="mt-3 list-disc space-y-1 pl-5 leading-relaxed marker:text-[#e3c38e]">
+            <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed marker:text-[#e3c38e]">
               {section.items.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -36,7 +36,7 @@ export default async function KartePrivacyPage({ params }: Props) {
       ))}
       <section className="mt-12">
         <h2 className={`${MINCHO} text-xl text-[#f8f6ef]`}>
-          {lang === "ja" ? "10. お問い合わせ" : "10. Contact"}
+          {lang === "ja" ? "11. お問い合わせ" : "11. Contact"}
         </h2>
         <p className="mt-3 leading-loose">HOKU Design</p>
         <p className="break-all">

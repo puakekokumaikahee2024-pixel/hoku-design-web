@@ -260,17 +260,16 @@ const ja: KarteContent = {
         ],
       },
       {
-        title: "3. 端末内の情報の削除とバックアップ",
+        title: "3. 端末のバックアップ",
         body: [
-          "端末内に保存した情報は、本アプリを端末から削除すると削除されます。",
-          "お使いの端末の設定によっては、iCloudなどの端末バックアップに含まれる場合があります。バックアップはAppleの機能であり、HOKU Designがその内容を見ることはできません。",
+          "端末内に保存した情報は、お使いの端末の設定によっては、iCloudなどの端末バックアップに含まれる場合があります。バックアップはAppleの機能であり、HOKU Designがその内容を見ることはできません。",
         ],
       },
       {
         title: "4. アプリ内購入",
         body: [
           "第7〜12章の購入と復元には、AppleのStoreKitを使用します。商品情報の取得、購入、購入状況の確認のために、端末とAppleの間で通信が行われます。",
-          "決済はAppleが処理します。HOKU Designが、クレジットカード番号などの支払い情報やApple Accountのパスワードを受け取ることはありません。本アプリは、購入済みかどうかをAppleの署名付き取引情報で確認し、章の解放だけに使用します。",
+          "決済はAppleが処理します。HOKU Designが、クレジットカード番号などの支払い情報やApple Accountのパスワードを受け取ることはありません。本アプリは、購入済みかどうかをAppleの署名付き取引情報で確認し、章の解放だけに使用します。購入状況を本アプリのセーブデータに記録したり、HOKU Designに送信したりすることはありません。",
           "HOKU Designは、Appleから開発者向けに提供される売上などの集計情報を確認することがあります。Appleでの情報の取り扱いは、Appleのプライバシーポリシーをご確認ください。",
         ],
       },
@@ -290,14 +289,27 @@ const ja: KarteContent = {
       },
       {
         title: "7. お問い合わせでお預かりする情報",
-        body: ["メールでお問い合わせいただいた場合、メールアドレスとお知らせいただいた内容を、回答と不具合の確認のために使用します。法令に基づく場合を除き、ご本人の同意なく第三者に提供しません。"],
+        body: [
+          "メールでお問い合わせいただいた場合、メールアドレス、お名前（記載がある場合）、お知らせいただいた内容を受け取ります。これらは、回答と不具合の確認のためだけに使用します。",
+          "メールの送受信と保管には、外部のメールサービスを利用しています。そのほかには、法令に基づく場合を除き、ご本人の同意なく第三者に提供しません。",
+        ],
       },
       {
-        title: "8. このウェブサイトについて",
+        title: "8. データの保持と削除",
+        body: ["情報の種類ごとの保持期間と削除方法は次のとおりです。"],
+        items: [
+          "端末内のセーブデータと設定：本アプリを端末から削除するまで保持されます。削除するには、本アプリを端末から削除してください。端末の設定にある「Appを取り除く」では、データは削除されずに残ります。",
+          "端末バックアップ内のデータ：Appleの仕組みで保持されます。端末またはiCloudの設定から、ご自身で削除できます。",
+          "購入の記録：Appleが保持します。HOKU Designでは削除できません。",
+          "お問い合わせのメール：回答と不具合の確認に必要な期間保管し、不要になったら削除します。削除を希望されるときは、下記のメールアドレスまでご連絡ください。法令で保存が必要なものを除き、削除します。",
+        ],
+      },
+      {
+        title: "9. このウェブサイトについて",
         body: ["このページを掲載しているHOKU Designのウェブサイトでは、閲覧状況を把握するためにVercel Web Analyticsを使用しています。本アプリには含まれていません。"],
       },
       {
-        title: "9. 改定",
+        title: "10. 改定",
         body: ["本アプリの機能や情報の取り扱いが変わるときは、このページの内容を改定し、日付を更新します。"],
       },
     ],
@@ -506,17 +518,16 @@ const en: KarteContent = {
         ],
       },
       {
-        title: "3. Deletion and backups",
+        title: "3. Device backups",
         body: [
-          "Information stored on your device is deleted when you delete the App from it.",
-          "Depending on your settings, it may be included in a device backup such as iCloud Backup. Backups are an Apple feature, and HOKU Design cannot see their contents.",
+          "Depending on your settings, information stored on your device may be included in a device backup such as iCloud Backup. Backups are an Apple feature, and HOKU Design cannot see their contents.",
         ],
       },
       {
         title: "4. In-app purchase",
         body: [
           "The App uses Apple’s StoreKit to sell and restore Chapters 7–12. Your device communicates with Apple to load product information, make a purchase, and check its status.",
-          "Apple processes the payment. HOKU Design does not receive payment details such as your credit card number, or your Apple Account password. The App checks Apple’s signed transaction information to see whether you own the purchase, and uses it only to unlock chapters.",
+          "Apple processes the payment. HOKU Design does not receive payment details such as your credit card number, or your Apple Account password. The App checks Apple’s signed transaction information to see whether you own the purchase, and uses it only to unlock chapters. It does not record your purchase status in its save data or send it to HOKU Design.",
           "HOKU Design may view aggregated information, such as sales, that Apple provides to developers. See Apple’s privacy policy for how Apple handles your information.",
         ],
       },
@@ -536,14 +547,27 @@ const en: KarteContent = {
       },
       {
         title: "7. When you contact us",
-        body: ["If you email us, we use your email address and the details you send to reply and to look into the problem. We do not give them to third parties without your consent, except where required by law."],
+        body: [
+          "If you email us, we receive your email address, your name if you include it, and the details you send. We use them only to reply and to look into the problem.",
+          "We use an external email service to send, receive, and store email. Beyond that, we do not give this information to third parties without your consent, except where required by law.",
+        ],
       },
       {
-        title: "8. This website",
+        title: "8. Data retention and deletion",
+        body: ["How long each type of information is kept, and how to delete it:"],
+        items: [
+          "Save data and settings on your device: kept until you delete the App. To delete them, delete the App from your device. The “Offload App” option in your device settings does not delete this data.",
+          "Data in device backups: kept by Apple’s backup features. You can delete it yourself in your device or iCloud settings.",
+          "Purchase records: kept by Apple. HOKU Design cannot delete them.",
+          "Support emails: kept for as long as we need them to reply and look into the problem, then deleted. To ask us to delete them sooner, email the address below. We will delete them unless the law requires us to keep them.",
+        ],
+      },
+      {
+        title: "9. This website",
         body: ["The HOKU Design website, where this page is published, uses Vercel Web Analytics to understand how it is visited. It is not part of the App."],
       },
       {
-        title: "9. Changes",
+        title: "10. Changes",
         body: ["If the App’s features or the way it handles information change, we will revise this page and update the date."],
       },
     ],
